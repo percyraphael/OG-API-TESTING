@@ -6,7 +6,7 @@ import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 
-import "./model/Admin SDK.js";
+//import "./model/Admin SDK.js";
 import { SockettyServer } from "./routes/allRoutes.js";
 import ogRoutes from "./routes/ogRoutes.js";
 

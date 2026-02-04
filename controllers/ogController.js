@@ -1,4 +1,4 @@
-import { getProductForOG } from "../services/ogService.js";
+import { getProductForOG } from "../controllers/services/ogService.js";
 
 export async function handleGetProductOG(req, res) {
   try {

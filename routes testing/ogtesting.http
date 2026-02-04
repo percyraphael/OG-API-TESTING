@@ -1,0 +1,31 @@
+### ================================
+### OG – Product Preview (LOCAL)
+### ================================
+
+GET http://localhost:3300/og/products/product_001/og
+Accept: text/html
+
+
+### ================================
+### OG – Product Preview (RENDER)
+### ================================
+
+GET http://localhost:3300/product/og
+Accept: text/html
+
+
+### ================================
+### OG – Test with Cache Bypass
+### (useful when WhatsApp caches previews)
+### ================================
+
+GET http://localhost:3300/og/products/product_001?ts=1700000000000
+Accept: text/html
+
+
+### ================================
+### OG – Product Not Found
+### ================================
+
+GET http://localhost:3300/og/products/invalid_product
+Accept: text/html

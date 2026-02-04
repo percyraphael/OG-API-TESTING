@@ -37,6 +37,6 @@ export async function getProductForOG(productId) {
     name: "Nike Sneakers",
     tagline: "Comfort meets performance",
     mediaImage,
-    url: `${process.env.APP_BASE_URL}/products/${productId}`,
+    url: `${process.env.APP_BASE_URL}/product/og`,
   };
 }
