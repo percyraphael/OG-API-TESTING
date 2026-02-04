@@ -1,0 +1,110 @@
+@baseUrl = https://e-store-3069c-default-rtdb.asia-southeast1.firebasedatabase.app
+@authToken = eyJhbGciOiJSUzI1NiIsImtpZCI6IjU3YmZiMmExMWRkZmZjMGFkMmU2ODE0YzY4NzYzYjhjNjg3NTgxZDgiLCJ0eXAiOiJKV1QifQ.eyJuYW1lIjoicmFwaGFlbCBpc2FuZ28iLCJwaWN0dXJlIjoiaHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jSW5wOWJOTlhhZ1ZMekhFdXN1UzJ6Nlk2NVZUMmptdmNFZElxSWltcE1vLTVqUlVTSFA9czk2LWMiLCJpc3MiOiJodHRwczovL3NlY3VyZXRva2VuLmdvb2dsZS5jb20vZS1zdG9yZS0zMDY5YyIsImF1ZCI6ImUtc3RvcmUtMzA2OWMiLCJhdXRoX3RpbWUiOjE3NTUwMTAxNzcsInVzZXJfaWQiOiJvS0FTczZnbmdLWmNxeGFwQXhtWHc4MFpsdjYyIiwic3ViIjoib0tBU3M2Z25nS1pjcXhhcEF4bVh3ODBabHY2MiIsImlhdCI6MTc1NTAxMDE3NywiZXhwIjoxNzU1MDEzNzc3LCJlbWFpbCI6InJhcGhhZWxpc2FuZ28uaXJAZ21haWwuY29tIiwiZW1haWxfdmVyaWZpZWQiOnRydWUsImZpcmViYXNlIjp7ImlkZW50aXRpZXMiOnsiZ29vZ2xlLmNvbSI6WyIxMTMwNDMzMjMxNjU3ODY5ODA4ODUiXSwiZW1haWwiOlsicmFwaGFlbGlzYW5nby5pckBnbWFpbC5jb20iXX0sInNpZ25faW5fcHJvdmlkZXIiOiJjdXN0b20ifX0.QKAW2m9Z1x4jGRrXlpIRkNN6sR7-igJusqpZSWK0y3IrNyKlaX_qyLyvQUDG8LbMoRxB3M6ydj5xiZPSnYmE0b7-KKTl_-W_xJs2JQQYpB0f4vNk7Eak_2UgrfrAg55gJ8d6Kvivp1OQZCyUR_j-5MrXOUlXJ_mySiFkQfyfC49dIbF6yegztlY2VTjJr3DfXu1I6z51jkYocwTQH5lduavh4H3UeEWUH10MQs4khQ8Uoyei5xWGSoLBDjMScRqJJsCdi89daX_72CRxU_FAtf1gzznPN7jLR35Hb__LoIlVBlwcGAq8y4wWV2GwIJmoIZDaYiJUDBtd-yEc9u2rrg
+@timestamp = 1691850000000
+
+### Create a channel (Group/DM)
+POST {{baseUrl}}/channels.json?auth={{authToken}}
+Content-Type: application/json
+
+{
+  "name": "General Chat",
+  "type": "group",
+  "createdBy": "user123",
+  "createdAt": {{timestamp}},
+  "members": {
+    "user123": true,
+    "user456": true
+  }
+}
+
+### Get all channels
+GET {{baseUrl}}/channels.json?auth={{authToken}}
+
+### Get a specific channel
+GET {{baseUrl}}/channels/channel123.json?auth={{authToken}}
+
+########################################
+### MESSAGES
+########################################
+
+### Publish a message to a channel
+POST {{baseUrl}}/messages/channel123.json?auth={{authToken}}
+Content-Type: application/json
+
+{
+  "senderId": "user123",
+  "text": "Hello everyone!",
+  "timestamp": {{timestamp}},
+  "status": "sent"
+}
+
+### Get messages in a channel
+GET {{baseUrl}}/messages/channel123.json?auth={{authToken}}
+
+########################################
+### MESSAGE STATUSES
+########################################
+
+### Update message status (read/delivered)
+PATCH {{baseUrl}}/messageStatuses/channel123/message789.json?auth={{authToken}}
+Content-Type: application/json
+
+{
+  "status": "read",
+  "readAt": {{timestamp}}
+}
+
+### Get message statuses
+GET {{baseUrl}}/messageStatuses/channel123.json?auth={{authToken}}
+
+########################################
+### PRESENCE INFO
+########################################
+
+### Update user presence
+PUT {{baseUrl}}/presence/user123.json?auth={{authToken}}
+Content-Type: application/json
+
+{
+  "state": "online",
+  "lastSeen": {{timestamp}}
+}
+
+### Get presence info for all users
+GET {{baseUrl}}/presence.json?auth={{authToken}}
+
+########################################
+### NOTIFICATION SETTINGS
+########################################
+
+### Update a user's notification settings
+PUT {{baseUrl}}/notificationSettings/user123.json?auth={{authToken}}
+Content-Type: application/json
+
+{
+  "muteAll": false,
+  "mutedChannels": {
+    "channel123": true
+  }
+}
+
+### Get a user's notification settings
+GET {{baseUrl}}/notificationSettings/user123.json?auth={{authToken}}
+
+########################################
+### DEVICE TOKENS
+########################################
+
+### Register device token for push notifications
+PUT {{baseUrl}}/deviceTokens/user123/deviceTokenABC.json?auth={{authToken}}
+Content-Type: application/json
+
+{
+  "platform": "android",
+  "createdAt": {{timestamp}}
+}
+
+### Get device tokens for a user
+GET {{baseUrl}}/deviceTokens/user123.json?auth={{authToken}}
+
+

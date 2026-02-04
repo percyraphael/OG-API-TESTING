@@ -1,0 +1,550 @@
+{
+  "users": {
+    "user_001": {
+        "userId": "user_001",
+        "role": ["retailer"],                       
+        "links": {
+            "chatUserId": "PV_abc123"               
+        },
+        "profile": {
+            "displayName": "GreenMart Store",
+            "email": "greenmart@example.com",
+            "phoneNumber": "+14165550001",
+            "avatarUrl": "https://firebasestorage.googleapis.com/.../user_001.png",
+            "bio": "Eco-friendly grocery retailer bringing fresh produce online",
+            "createdAt": "2025-08-21T10:00:00Z",
+            "lastLogin": "2025-08-21T18:00:00Z",
+            "location": "USA",                       
+            "language": "en"
+        },
+        "settings": {
+            "theme": "light",
+            "notificationsEnabled": true,
+            "privacy": {
+            "showFollowers": true,
+            "showPosts": true
+            }
+        },
+        "permissions": {                           
+            "editor": true,
+            "writer": true,
+            "reader": true,
+            "staff": false,
+            "advertiser": true,
+            "affiliator": false
+        }
+    },    
+    "user_002": {
+      "userId": "user_002",
+      "role": ["customer"],
+     "links": {
+        "chatUserId": "PV_123xyz"  
+      },
+      "profile": {
+        "displayName": "Alice Johnson",
+        "email": "alice@example.com",
+        "phoneNumber": "+14165550002",
+        "avatarUrl": "https://firebasestorage.googleapis.com/v0/b/app.appspot.com/o/avatars%2Fuser_002.png",
+        "bio": "Healthy lifestyle enthusiast. Loves organic products!",
+        "createdAt": "2025-08-21T12:00:00Z",
+        "lastLogin": "2025-08-21T19:00:00Z"
+      },
+      "settings": {
+        "language": "en",
+        "theme": "dark",
+        "notificationsEnabled": true
+      },
+      "permissions": {                           
+            "editor": true,
+            "writer": true,
+            "reader": true,
+            "staff": false,
+            "advertiser": true,
+            "affiliator": false
+       }      
+    
+    }
+  },  
+  "stores": {
+    "store_001": {
+      "ownerId": "user_001",
+      "name": "Alice Streetwear",
+      "description": "Trendy urban fashion store.",
+      "createdAt": "2025-08-21T10:20:00Z",
+      "followers": {
+        "user_002": true
+      }
+    }
+  },
+  "products": {
+    "product_001": {
+      "storeId": "store_001",
+      "name": "Oversized Hoodie",
+      "description": "Premium cotton oversized hoodie in black with adjustable drawstrings and a soft fleece lining.",
+      "tagline": "Stay cozy in style",
+      "category": "Apparel",
+      "price": 59.99,
+      "oldPrice": 79.99,
+      "currency": "USD",
+      "stock": 25,
+      "moq": 1,
+      "media": {
+        "file_001": true,
+        "file_002": true
+      },
+      "variants": [
+        {
+          "size": "S",
+          "color": "Black",
+          "sku": "OVH-S-BLK",
+          "stock": 5
+        },
+        {
+          "size": "M",
+          "color": "Black",
+          "sku": "OVH-M-BLK",
+          "stock": 10
+        },
+        {
+          "size": "L",
+          "color": "Black",
+          "sku": "OVH-L-BLK",
+          "stock": 10
+        }
+      ],
+      "whatsapp": {
+        "number": "+1234567890",
+        "message": "Hi! I'm interested in the Oversized Hoodie."
+      },
+      "publishedAt": "2026-01-18T16:45:00Z",
+      "createdAt": "2026-01-18T16:45:00Z"
+    }
+  },
+  "posts": {
+    "post_001": {
+      "postId": "post_001",
+      "ownerId": "user_001", 
+      "type": "image_post",
+      "files": ["file_001"], 
+      "caption": "Fresh organic apples 🍎 now in stock! Limited offer.",
+      "tags": ["fruit", "organic", "apples"],
+      "visibility": "public", 
+      "stats": {
+        "likesCount": 1,
+        "commentsCount": 1,
+        "sharesCount": 0
+      },
+      "createdAt": "2025-08-21T14:00:00Z"
+    },
+    "post_002": {
+      "postId": "post_002",
+      "ownerId": "user_001",
+      "type": "video_reel",
+      "files": ["file_002"],
+      "caption": "🎥 Watch our new promo reel! Big discounts this weekend.",
+      "tags": ["promo", "discount", "reel"],
+      "visibility": "public",
+      "stats": {
+        "likesCount": 0,
+        "commentsCount": 0,
+        "sharesCount": 1
+      },
+      "likes": {},
+      "comments": {},
+      "shares": {
+        "share_001": {
+          "shareId": "share_001",
+          "userId": "user_002",
+          "sharedAt": "2025-08-21T15:00:00Z",
+          "platform": "in-app" 
+        }
+      },
+      "createdAt": "2025-08-21T14:30:00Z"
+    }
+  },
+  "postLikes": {
+    "post_001": {
+      "user_002": true,
+      "user_003": true
+    },
+    "post_002": {
+      "user_001": true
+    }
+  },
+  "postComments": {
+    "post_001": {
+      "comment_001": {
+        "userId": "user_002",
+        "text": "Nice photo!",
+        "createdAt": 1691911000000
+      },
+      "comment_002": {
+        "userId": "user_003",
+        "text": "Amazing!",
+        "createdAt": 1691911100000
+      }
+    },
+    "post_002": {
+      "comment_003": {
+        "userId": "user_001",
+        "text": "Cool video!",
+        "createdAt": 1691911200000
+      }
+    }
+  },
+  "postShares": {
+    "post_001": {
+      "user_004": 1691912000000,
+      "user_005": 1691912100000
+    }
+  },
+  "postAnalytics": {
+    "post_001": {
+      "views": 150,
+      "clicks": 20,
+      "engagement": 45
+    },
+    "post_002": {
+      "views": 80,
+      "clicks": 10,
+      "engagement": 25
+    }
+  },
+ "files": {
+    "file_001": {
+      "fileId": "file_001",
+      "ownerId": "user_001",
+      "type": "image",
+      "url": "https://firebasestorage.googleapis.com/v0/b/app.appspot.com/o/files%2Fproduct_image_1.jpg",
+      "thumbnailUrl": "https://firebasestorage.googleapis.com/v0/b/app.appspot.com/o/files%2Fthumbs%2Fproduct_image_1_thumb.jpg",
+      "metadata": {
+        "size": 204800,
+        "format": "jpg",
+        "dimensions": {
+          "width": 1080,
+          "height": 1080
+        }
+      },
+      "tags": ["organic", "fruit", "promotion"],
+      "createdAt": "2025-08-21T12:30:00Z"
+    },
+    "file_002": {
+      "fileId": "file_002",
+      "ownerId": "user_001",
+      "type": "video",
+      "url": "https://firebasestorage.googleapis.com/v0/b/app.appspot.com/o/files%2Fpromo_video_1.mp4",
+      "thumbnailUrl": "https://firebasestorage.googleapis.com/v0/b/app.appspot.com/o/files%2Fthumbs%2Fpromo_video_1_thumb.jpg",
+      "metadata": {
+        "size": 5242880,
+        "format": "mp4",
+        "duration": 45,
+        "dimensions": {
+          "width": 1920,
+          "height": 1080
+        }
+      },
+      "tags": ["reel", "discount", "new-arrival"],
+      "createdAt": "2025-08-21T13:00:00Z"
+    }
+  },
+  "chatUsers": {
+    "PV_123abc": {
+      "userId": "user_001",                 
+      "name": "GreenMart Store",
+      "email": "greenmart@example.com",
+      "chat": {
+        "PV_channels": {
+          "PV_123xyz@PV_123abc": true   
+        },
+        "GP_channels": {
+          "PV_123xyz@GP_000111": true  
+        },
+        "lastRead": {
+          "PV_123xyz@PV_123abc": 1690000000000
+        },
+        "unreadCount": {
+          "PV_123xyz@PV_123abc": 0
+        }
+      }
+    },
+    "PV_123xyz": {
+      "userId": "user_002",                 
+      "name": "Alice Johnson",
+      "email": "alice@example.com",
+      "chat": {
+        "PV_channels": {
+          "PV_123xyz@PV_123abc": true  
+        },
+        "GP_channels": {
+          "PV_123xyz@GP_000111": true  
+        },
+        "lastRead": {
+          "PV_user_001@PV_user_002": 1690000005000
+        },
+        "unreadCount": {
+          "PV_user_001@PV_user_002": 1
+        }
+      }
+    }
+  },
+  "chatChannels": {
+  "PV_123xyz@PV_123abc": {
+    "type": "private",
+    "name": "Project Team",
+    "members": {
+      "PV_123xyz": true,
+      "PV_123abc": true   
+    },
+    "createdAt": 1691827200000,
+    "updatedAt": 1691913600000,
+    "metadata": {
+      "description": "Team chat for project X",
+      "avatarUrl": "https://example.com/group-avatar.png"
+    }
+  },
+  "PV_123xyz@GP_000111": {
+    "type": "groupe",
+    "name": "metrozone",
+    "members": {
+      "PV_123xyz": true,
+      "PV_123abc": true   
+    },
+    "admins": {
+      "PV_123xyz": true
+    },
+    "createdAt": 1691827200000,
+    "updatedAt": 1691913600000,
+    "metadata": {
+      "description": "Team chat for project X",
+      "avatarUrl": "https://example.com/group-avatar.png"
+    }
+  }
+  },
+  "chatMessages": {
+  "PV_123xyz@PV_123abc": {
+    "msg_001": {
+      "senderId": "PV_123xyz",
+      "type": "text",                         
+      "content": {
+        "text": "Hello!"
+      },
+      "createdAt": 1691913601000,
+      "editedAt": null,
+      "deleted": false,
+      "status": "sent"                        
+    },
+    "msg_002": {
+      "senderId": "PV_123abc",
+      "type": "image",
+      "content": {
+        "url": "https://cdn.example.com/img1.jpg",
+        "caption": "Look at this!",
+        "width": 800,
+        "height": 600,
+        "size": 245678,
+        "mimeType": "image/jpeg"
+      },
+      "createdAt": 1691913700000,
+      "editedAt": null,
+      "deleted": false,
+      "status": "delivered"
+    }
+   },
+   "PV_123xyz@GP_000111": {
+    "msg_003": {
+      "senderId": "PV_123xyz",
+      "type": "text",                         
+      "content": {
+        "text": "Hello!"
+      },
+      "createdAt": 1691913601000,
+      "editedAt": null,
+      "deleted": false,
+      "status": "sent"                        
+    },
+    "msg_004": {
+      "senderId": "PV_123abc",
+      "type": "image",
+      "content": {
+        "url": "https://cdn.example.com/img1.jpg",
+        "caption": "Look at this!",
+        "width": 800,
+        "height": 600,
+        "size": 245678,
+        "mimeType": "image/jpeg"
+      },
+      "createdAt": 1691913700000,
+      "editedAt": null,
+      "deleted": false,
+      "status": "delivered"
+    }
+   }
+  },
+  "ChatMessageStatuses": {
+  "PV_123xyz@PV_123abc": {
+    "msg_001": {
+      "PV_123abc": {
+        "deliveredAt": 1691913610000,
+        "readAt": 1691913700000
+      },
+      "PV_123xyz": {
+        "deliveredAt": 1691913620000,
+        "readAt": null
+      }
+    },
+    "msg_002": {
+      "PV_123abc": {
+        "deliveredAt": 1691913610000,
+        "readAt": 1691913700000
+      },
+      "PV_123xyz": {
+        "deliveredAt": null,
+        "readAt": null
+      }
+    }
+  },
+  "PV_123xyz@GP_000111": {
+    "msg_003": {
+      "PV_123abc": {
+        "deliveredAt": 1691913610000,
+        "readAt": 1691913700000
+      },
+      "PV_123xyz": {
+        "deliveredAt": 1691913620000,
+        "readAt": null
+      }
+    },
+    "msg_004": {
+      "PV_123abc": {
+        "deliveredAt": 1691913610000,
+        "readAt": 1691913700000
+      },
+      "PV_123xyz": {
+        "deliveredAt": 1691913620000,
+        "readAt": null
+      }
+    }
+  }
+  },
+  "ChatPresence": {
+  "PV_123abc": {
+    "isOnline": true,
+    "lastSeen": 1691914000000,
+    "typingStatus": {
+      "channelId_123": true,
+      "channelId_456": false
+    }
+  },
+  "PV_123xyz": {
+    "isOnline": false,
+    "lastSeen": 1691913000000,
+    "typingStatus": {}
+  }
+  },
+  "ChatNotificationSettings": {
+  "PV_123abc": {
+    "global": {
+      "mute": false,
+      "sound": true,
+      "pushEnabled": true
+    },
+    "channels": {
+      "channelId_123": {
+        "mute": true,
+        "sound": false
+      }
+    }
+  },
+    "PV_123xyz": {
+    "global": {
+      "mute": false,
+      "sound": true,
+      "pushEnabled": true
+    },
+    "channels": {
+      "channelId_123": {
+        "mute": true,
+        "sound": false
+      }
+    }
+  }
+  },
+  "ChatNotificationDefinitions": {
+    "mention": {
+      "category": "persistent",
+      "description": "Triggered when a user is mentioned in chat",
+      "schema": {
+        "required": ["senderId", "channelId", "messageId"],
+        "properties": {
+          "senderId": "string",
+          "channelId": "string",
+          "messageId": "string"
+        }
+      },
+      "template": "{sender} mentioned you in {channel}"
+    },
+    "friend_request": {
+      "category": "persistent",
+      "description": "When someone sends a friend request",
+      "schema": {
+        "required": ["senderId"],
+        "properties": {
+          "senderId": "string"
+        }
+      },
+      "template": "{sender} sent you a friend request"
+    },
+    "reminder": {
+      "category": "semiPersistent",
+      "description": "System reminder with TTL",
+      "schema": {
+        "required": ["title", "expireAt"],
+        "properties": {
+          "title": "string",
+          "expireAt": "number"
+        }
+      },
+      "template": "{title}"
+    },
+    "typing": {
+      "category": "ephemeral",
+      "description": "User typing indicator",
+      "schema": {
+        "required": ["senderId", "channelId"],
+        "properties": {
+          "senderId": "string",
+          "channelId": "string"
+        }
+      },
+      "template": "{sender} is typing..."
+    }
+  },
+  "ChatNotificationLists": {
+    "PV_123abc": {
+      "notifInstance_1": {
+        "type": "mention",       
+        "senderId": "PV_123xyz",
+        "channelId": "GP_123",
+        "messageId": "msg_456",
+        "timestamp": 1691913601000,
+        "status": "unseen"
+      },
+      "notifInstance_2": {
+        "type": "reminder",
+        "title": "Standup in 15min",
+        "timestamp": 1691913700000,
+        "expireAt": 1692000100000,
+        "status": "seen"
+      }
+    }
+  },
+  "deviceTokens": {
+  "user_001": {
+    "deviceId_abc123": {
+      "pushToken": "fcm_token_xyz",
+      "platform": "android",
+      "lastUpdated": 1691914000000
+    }
+  }
+  }
+}
